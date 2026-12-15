@@ -20,7 +20,7 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify({ ok: true, studio: "Jey Lo Velo Studio", tickRate: TICK_RATE }));
   }
-  const filePath = path.join(__dirname, "index.html");
+  const filePath = "index_juego.html";
   fs.readFile(filePath, (err, content) => {
     if (err) {
       res.writeHead(500);
