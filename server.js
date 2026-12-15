@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const { WebSocketServer } = require("ws");
 
-const PORT = process.env.PORT || 8080;
+const PORT = process.env.PORT
 const TICK_RATE = 30;
 
 const rooms = {
