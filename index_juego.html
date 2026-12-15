@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jey Lo Velo Studio | Jey y los Defensores de los Reinos Dos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #090B10;
+      --bg-panel: #11151F;
+      --gold-imperial: #E2B453;
+      --gold-glow: rgba(226, 180, 83, 0.25);
+      --cyan-arcane: #38BDF8;
+      --crimson-abyss: #F43F5E;
+      --emerald-sylvan: #10B981;
+      --text-primary: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-subtle: rgba(226, 180, 83, 0.2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg-obsidian); color: var(--text-primary); font-family: 'Inter', sans-serif; line-height: 1.5; overflow-x: hidden; }
+    h1, h2, h3, .brand-font { font-family: 'Cinzel', serif; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(9, 11, 16, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-subtle); padding: 0.85rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--gold-imperial); font-weight: 900; font-size: 1.2rem; letter-spacing: 0.06em; }
+    .brand-badge { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #E2B453, #926B1D); display: grid; place-items: center; color: #090B10; font-weight: 900; }
+    nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    nav a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    nav a:hover { color: var(--gold-imperial); }
+    .telemetry { display: flex; align-items: center; gap: 0.75rem; background: var(--bg-panel); border: 1px solid var(--border-subtle); padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.8rem; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald-sylvan); box-shadow: 0 0 8px var(--emerald-sylvan); }
+    .container { max-width: 1360px; margin: 0 auto; padding: 2rem; }
+    .hero-grid { display: grid; grid-template-columns: 2.2fr 1fr; gap: 1.5rem; margin-bottom: 2.5rem; }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-card { background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 45%), linear-gradient(145deg, #131826 0%, #0B0E17 100%); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 2.5rem; box-shadow: 0 20px 50px rgba(0,0,0,0.6); display: flex; flex-direction: column; justify-content: space-between; }
+    .eyebrow { color: var(--cyan-arcane); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.5rem; }
+    .hero-title { font-size: clamp(1.9rem, 3.5vw, 2.9rem); color: var(--gold-imperial); line-height: 1.15; margin-bottom: 1rem; }
+    .hero-desc { color: var(--text-muted); max-width: 62ch; margin-bottom: 1.75rem; }
+    .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: linear-gradient(135deg, #E2B453, #C5912C); color: #090B10; font-weight: 700; border: none; border-radius: 10px; padding: 0.85rem 1.6rem; cursor: pointer; font-size: 0.95rem; box-shadow: 0 0 24px var(--gold-glow); }
+    .btn-secondary { background: rgba(56, 189, 248, 0.12); color: var(--cyan-arcane); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px; padding: 0.85rem 1.4rem; cursor: pointer; font-weight: 600; }
+    .lobby-panel { background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .lobby-panel h3 { color: var(--gold-imperial); font-size: 1.1rem; display: flex; justify-content: space-between; align-items: center; }
+    .room-item { background: rgba(9, 11, 16, 0.65); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 0.85rem; display: flex; justify-content: space-between; align-items: center; }
+    .room-meta { font-size: 0.8rem; color: var(--text-muted); }
+    .tag { font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 6px; font-weight: 600; background: rgba(56, 189, 248, 0.15); color: var(--cyan-arcane); }
+    .viewport-section { background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 1.5rem; margin-bottom: 2.5rem; }
+    .viewport-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem; }
+    .canvas-frame { aspect-ratio: 16 / 9; width: 100%; border-radius: 12px; background: radial-gradient(circle at center, #182036 0%, #07090E 100%); border: 1px solid rgba(56, 189, 248, 0.25); position: relative; overflow: hidden; display: grid; place-items: center; }
+    canvas#gameCanvas { width: 100%; height: 100%; display: block; }
+    .hud-overlay { position: absolute; top: 1rem; left: 1rem; right: 1rem; display: flex; justify-content: space-between; pointer-events: none; font-size: 0.82rem; }
+    .hud-pill { background: rgba(9,11,16,0.8); border: 1px solid var(--border-subtle); padding: 0.35rem 0.75rem; border-radius: 8px; }
+    .ai-guide-box { position: absolute; bottom: 1rem; left: 1rem; max-width: 440px; background: rgba(17, 21, 31, 0.92); border: 1px solid var(--cyan-arcane); border-radius: 12px; padding: 0.85rem 1rem; font-size: 0.84rem; }
+    .ai-guide-title { color: var(--cyan-arcane); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.25rem; }
+    .section-title { font-size: 1.5rem; color: var(--gold-imperial); margin-bottom: 1.25rem; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; }
+    .game-card { background: var(--bg-panel); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 1.35rem; }
+    .game-card h4 { font-family: 'Cinzel', serif; color: var(--text-primary); margin: 0.5rem 0; }
+    .game-card p { font-size: 0.86rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="brand"><span class="brand-badge">JL</span><span>JEY LO VELO STUDIO</span></a>
+    <nav>
+      <a href="#juego-principal">Juego Principal</a>
+      <a href="#visor-webgl">Visor 3D Online</a>
+      <a href="#catalogo">Catálogo Multijuego</a>
+    </nav>
+    <div class="telemetry">
+      <span class="dot" id="netDot"></span>
+      <span id="netStatus">Servidor WebSocket: Listo</span>
+      <strong style="color: var(--cyan-arcane);" id="pingLabel">24 ms</strong>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero-grid" id="juego-principal">
+      <div class="hero-card">
+        <div>
+          <div class="eyebrow">Título Insignia • Acción RPG Isométrica 3D (2:1 / 30°)</div>
+          <h1 class="hero-title">Jey y los Defensores de los Reinos Dos</h1>
+          <p class="hero-desc">Juega directamente desde el navegador sin descargas. Explora el Santuario Real, la Grieta Abisal, el Bosque Silvano y la Ciudadela Volcánica en tiempo real con sincronización cliente-servidor autoritativa y guía táctica IA exclusiva para Jey Lo Velo.</p>
+        </div>
+        <div class="cta-row">
+          <button class="btn-primary" onclick="connectToGameServer('Santuario Real')">⚔️ Jugar en Línea Ahora</button>
+          <button class="btn-secondary" onclick="toggleAudioPreview()">🔊 Probar Audio Espada UI</button>
+        </div>
+      </div>
+      <aside class="lobby-panel">
+        <h3><span>Salas Activas</span><span class="tag">30 Ticks/s</span></h3>
+        <div class="room-item">
+          <div><strong>Santuario Real • Co-op</strong><div class="room-meta">Bioma Dorado • 3/4 Defensores</div></div>
+          <button class="btn-secondary" style="padding:0.45rem 0.85rem;font-size:0.8rem;" onclick="connectToGameServer('Santuario Real')">Unirse</button>
+        </div>
+        <div class="room-item">
+          <div><strong>Grieta Abisal • Incursión</strong><div class="room-meta">Obsidiana & Vacío • 2/4 Defensores</div></div>
+          <button class="btn-secondary" style="padding:0.45rem 0.85rem;font-size:0.8rem;" onclick="connectToGameServer('Grieta Abisal')">Unirse</button>
+        </div>
+        <div class="room-item">
+          <div><strong>Ciudadela Volcánica • Jefe</strong><div class="room-meta">Basalto & Magma • 4/4 Llena</div></div>
+          <span class="tag" style="color:var(--crimson-abyss);background:rgba(244,63,94,0.15);">En Combate</span>
+        </div>
+      </aside>
+    </section>
+    <section class="viewport-section" id="visor-webgl">
+      <div class="viewport-header">
+        <div>
+          <h2 style="font-size:1.25rem;color:var(--gold-imperial);">Visor WebGL / Canvas Isométrico 16:9</h2>
+          <span style="font-size:0.82rem;color:var(--text-muted);">Soporte activo: Teclado/Ratón, Controles Táctiles y Mando Bluetooth</span>
+        </div>
+        <div class="tag" id="activeBiomeTag">Bioma: Santuario Real</div>
+      </div>
+      <div class="canvas-frame">
+        <canvas id="gameCanvas" width="1280" height="720"></canvas>
+        <div class="hud-overlay">
+          <div class="hud-pill">Héroe: <strong style="color:var(--gold-imperial);">Jey Lo Velo</strong> (Nivel 24)</div>
+          <div class="hud-pill">Estado Red: <strong id="wsRoomState" style="color:var(--emerald-sylvan);">Sala Local / WebSocket Ready</strong></div>
+        </div>
+        <div class="ai-guide-box">
+          <div class="ai-guide-title">✦ Indicadora Virtual IA (Exclusivo Jey Lo Velo)</div>
+          <div id="aiCoachMsg">Portal rúnico cian estabilizado al noreste. Usa Tajo Solar Dorado para romper el escudo abisal antes de cruzar.</div>
+        </div>
+      </div>
+    </section>
+    <section id="catalogo">
+      <h2 class="section-title">Catálogo Multijuego — Jey Lo Velo Studio</h2>
+      <div class="catalog-grid">
+        <article class="game-card" style="border-color: var(--gold-imperial);">
+          <span class="tag">Destacado • Online</span>
+          <h4>Jey y los Defensores de los Reinos Dos</h4>
+          <p>RPG de acción isométrica 3D con 4 reinos principales, portales PBR, combate elemental y servidor autoritativo.</p>
+        </article>
+        <article class="game-card">
+          <span class="tag">Publicado</span>
+          <h4>JEYZ: Abyssal Protocol</h4>
+          <p>Acción submarina 3D en las profundidades abisales con exploración táctica y cuenta vinculada del estudio.</p>
+        </article>
+        <article class="game-card">
+          <span class="tag">Ranura Modular Lista</span>
+          <h4>Próximo Lanzamiento del Estudio</h4>
+          <p>Espacio preparado para subir nuevos títulos HTML5/WebGL compartiendo perfil único, inventario y rankings.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script>
+    const WS_PROTO = location.protocol === "https:" ? "wss://" : "ws://";
+    const WS_SERVER_URL = window.JEY_WS_URL || (location.host ? WS_PROTO + location.host : "ws://localhost:8080");
+    let socket = null;
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    let angle = 0;
+    function playSwordChime() {
+      try {
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(520, ac.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1180, ac.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.18, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.25);
+        osc.connect(gain); gain.connect(ac.destination);
+        osc.start(); osc.stop(ac.currentTime + 0.26);
+      } catch (e) {}
+    }
+    function toggleAudioPreview() {
+      playSwordChime();
+      document.getElementById("aiCoachMsg").textContent = "Audio UI JeyUISwordAudio activado: timbre metálico templado listo para combate y tienda.";
+    }
+    function connectToGameServer(biome) {
+      playSwordChime();
+      document.getElementById("activeBiomeTag").textContent = "Bioma: " + biome;
+      document.getElementById("wsRoomState").textContent = "Conectando a " + WS_SERVER_URL + "...";
+      try {
+        socket = new WebSocket(WS_SERVER_URL);
+        socket.onopen = () => {
+          document.getElementById("wsRoomState").textContent = "Conectado (" + biome + ")";
+          socket.send(JSON.stringify({ type: "JOIN_ROOM", biome, player: "Jey Lo Velo" }));
+          setInterval(() => { if (socket.readyState === 1) socket.send(JSON.stringify({ type: "PING", t: Date.now() })); }, 3000);
+        };
+        socket.onmessage = (ev) => {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === "PONG") document.getElementById("pingLabel").textContent = (Date.now() - msg.t) + " ms";
+        };
+        socket.onerror = () => {
+          document.getElementById("wsRoomState").textContent = "Modo Vista Previa (Inicia server.js para multijugador en vivo)";
+        };
+      } catch (err) {
+        document.getElementById("wsRoomState").textContent = "Modo Vista Previa Local";
+      }
+    }
+    function renderLoop() {
+      angle += 0.02;
+      ctx.fillStyle = "#080B12";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "rgba(226, 180, 83, 0.14)";
+      ctx.lineWidth = 1;
+      const cx = canvas.width / 2, cy = canvas.height / 2 + 40;
+      for (let i = -6; i <= 6; i++) {
+        ctx.beginPath(); ctx.moveTo(cx + i * 48 - 288, cy + i * 24 + 144); ctx.lineTo(cx + i * 48 + 288, cy + i * 24 - 144); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx + i * 48 - 288, cy - i * 24 - 144); ctx.lineTo(cx + i * 48 + 288, cy - i * 24 + 144); ctx.stroke();
+      }
+      ctx.save(); ctx.translate(cx + 150, cy - 55); ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.ellipse(0, 0, 34, 62, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      const jx = cx - 40 + Math.cos(angle) * 28, jy = cy + Math.sin(angle) * 14;
+      ctx.fillStyle = "rgba(226, 180, 83, 0.25)"; ctx.beginPath(); ctx.ellipse(jx, jy + 18, 26, 13, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#E2B453"; ctx.beginPath(); ctx.arc(jx, jy - 10, 14, 0, Math.PI * 2); ctx.fill();
+      requestAnimationFrame(renderLoop);
+    }
+    renderLoop();
+  </script>
+</body>
+</html>
